@@ -1,0 +1,12 @@
+node_modules
+npm-debug.log
+.env
+.env.*
+!.env.example
+.DS_Store
+.git
+.gitignore
+*.log
+start-app.bat
+start-app.ps1
+README.md

@@ -1,0 +1,14 @@
+{
+  "name": "bilingual-agent-studio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Chinese-English long-sentence translation, agent-prompt rewriting, and Chinese prompt refinement.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

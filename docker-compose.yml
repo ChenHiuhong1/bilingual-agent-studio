@@ -1,0 +1,46 @@
+# Bilingual Agent Studio — production deploy (app + Caddy auto-HTTPS)
+# Usage:
+#   1) cp deploy.env.example .env   then edit .env (DOMAIN / key / model)
+#   2) docker compose up -d --build
+# Caddy automatically obtains and renews a free HTTPS certificate for DOMAIN.
+
+services:
+  app:
+    build: .
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "4173"
+      # Caddy sits in front and sets X-Forwarded-* — trust it.
+      TRUST_PROXY: "true"
+      # Default upstream model provider (server-shared key path).
+      TRANSLATOR_BASE_URL: ${TRANSLATOR_BASE_URL:-https://open.bigmodel.cn/api/paas/v4}
+      TRANSLATOR_MODEL: ${TRANSLATOR_MODEL:-glm-4-plus}
+      TRANSLATOR_API_KEY: ${TRANSLATOR_API_KEY:-}
+      # Let visitors paste their own key in the UI as well.
+      ALLOW_CLIENT_PROVIDER_CONFIG: "true"
+      TRANSLATE_RATE_LIMIT_PER_MINUTE: ${TRANSLATE_RATE_LIMIT_PER_MINUTE:-20}
+      UPSTREAM_TIMEOUT_MS: "60000"
+    expose:
+      - "4173"
+    restart: unless-stopped
+    # The app only reads its own files; no inbound port is published directly.
+
+  caddy:
+    image: caddy:2-alpine
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

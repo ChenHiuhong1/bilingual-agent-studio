@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: bilingual-agent-studio
+    env: node
+    plan: free
+    buildCommand: ""
+    startCommand: "node server.js"
+    healthCheckPath: "/healthz"
+    envVars:
+      - key: NODE_ENV
+        value: "production"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: PORT
+        value: "4173"
+      # Render terminates TLS and sets X-Forwarded-For / X-Forwarded-Proto.
+      - key: TRUST_PROXY
+        value: "true"
+      - key: ALLOW_CLIENT_PROVIDER_CONFIG
+        value: "true"
+      - key: TRANSLATE_RATE_LIMIT_PER_MINUTE
+        value: "20"
+      - key: UPSTREAM_TIMEOUT_MS
+        value: "60000"
+      - key: TRANSLATOR_BASE_URL
+        value: "https://open.bigmodel.cn/api/paas/v4"
+      - key: TRANSLATOR_MODEL
+        value: "glm-5.1"
+      # Optional server-side default key. Leave unset for a "bring your own key"
+      # public deployment, or set it as a secret in the Render dashboard.
+      - key: TRANSLATOR_API_KEY
+        sync: false
+      # Optional hardening: restrict which provider hosts users may target, and
+      # which browser origins may POST. Comma-separated. Leave blank to allow
+      # any public https provider / same-origin only.
+      - key: ALLOWED_PROVIDER_HOSTS
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false

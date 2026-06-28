@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="0.55" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="#0a0e16"/>
+  <rect x="40" y="40" width="432" height="432" rx="92" fill="none" stroke="url(#g)" stroke-width="10" opacity="0.5"/>
+  <path d="M118 210c66-78 144-78 210 0" fill="none" stroke="url(#g)" stroke-width="26" stroke-linecap="round"/>
+  <path d="M118 320c66-72 144-72 210 0" fill="none" stroke="url(#g)" stroke-width="26" stroke-linecap="round" opacity="0.7"/>
+  <text x="180" y="208" font-family="Arial, sans-serif" font-size="92" font-weight="700" text-anchor="middle" fill="#2dd4bf">中</text>
+  <text x="338" y="356" font-family="Arial, sans-serif" font-size="76" font-weight="800" text-anchor="middle" fill="#f59e0b">EN</text>
+</svg>
